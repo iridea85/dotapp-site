@@ -1,0 +1,61 @@
+{
+  "release": "italian-search-20261207-r16",
+  "automated_checks": 1814,
+  "baseline_positive_matches_preserved": 509,
+  "official_products_with_added_Italian_recognition": 198,
+  "official_distinct_Italian_English_pairs": 206,
+  "widget_and_backup_tests": "3/3 PASS",
+  "web_environment": "Real compiled release build in desktop Chrome, 390x844 iframe; seven English-named synthetic inventory records. Not a physical Android test.",
+  "web_search": [
+    {
+      "query": "Lavanda",
+      "expected": "Lavender",
+      "result": "PASS"
+    },
+    {
+      "query": "Menta piperita",
+      "expected": "Peppermint",
+      "result": "PASS"
+    },
+    {
+      "query": "Incenso",
+      "expected": "Frankincense",
+      "result": "PASS"
+    },
+    {
+      "query": "Limone",
+      "expected": "Lemon",
+      "result": "PASS"
+    },
+    {
+      "query": "Arancio",
+      "expected": "Wild Orange",
+      "result": "PASS"
+    },
+    {
+      "query": "Rosmarino",
+      "expected": "Rosemary",
+      "result": "PASS"
+    },
+    {
+      "query": "Melaleuca",
+      "expected": "Tea Tree",
+      "result": "PASS"
+    },
+    {
+      "query": "Tea Tree",
+      "expected": "Tea Tree",
+      "result": "PASS"
+    },
+    {
+      "query": "Peppermint",
+      "expected": "Peppermint",
+      "result": "PASS"
+    }
+  ],
+  "web_data_byte_comparison": "21/21 PASS including raw and Flutter-prefixed inventory, shopping, recipes, custom products, notes, thresholds, quantities, backup and IndexedDB",
+  "real_user_data": "Not accessed or modified",
+  "service_worker_logic_byte_comparison_excluding_release_and_hash_literals": "PASS",
+  "unchanged": "UI, cards, categories, IDs, stored names, updater, settings, heart, clipboard, QR and Revolut method",
+  "rollback": "rollback/pre-italian-search-20261207"
+}

@@ -1,0 +1,101 @@
+--- a/flutter_app/lib/catalog_search.dart
++++ b/flutter_app/lib/catalog_search.dart
+@@ -1,4 +1,7 @@
+-/// Alias usati esclusivamente dalla ricerca del Catalogo.
++import 'official_catalog.dart';
++import 'historical_catalog.dart';
++
++/// Alias usati dalla ricerca condivisa di Catalogo, Scorta e Lista spesa.
+ ///
+ /// Non rinominano prodotti, non modificano l'inventario e non sono condivisi
+ /// con il riconoscimento foto/video.
+@@ -216,16 +219,56 @@
+   return normalized;
+ }
+ 
++// Read-only name equivalences from the existing project data. Match complete
++// product names, never ingredients or substrings, before expanding aliases.
++// This does not change records, IDs, labels, storage or recognition services.
++String _normalizeProductSearch(String value) => normalizeCatalogSearch(
++  value.replaceAll(RegExp(r'[\u0300-\u036f]'), ''),
++);
++
++String _nameIdentity(String value) =>
++    _normalizeProductSearch(value).replaceAll(' ', '');
++
++final Map<String, Set<String>> _productSearchNames = () {
++  final index = <String, Set<String>>{};
++  void addGroup(Iterable<String> values) {
++    final names = values.where((value) => value.trim().isNotEmpty).toSet();
++    for (final name in names) {
++      final identity = _nameIdentity(name);
++      if (identity.isNotEmpty) {
++        index.putIfAbsent(identity, () => <String>{}).addAll(names);
++      }
++    }
++  }
++  for (final entry in catalogSearchAliases.entries) {
++    addGroup([entry.key, ...entry.value]);
++  }
++  for (final record in officialCatalogRecords) {
++    addGroup([record.catalogName, record.officialName]);
++  }
++  for (final record in historicalCatalogRecords) {
++    addGroup([record.catalogName, record.displayName, ...record.aliases]);
++  }
++  return index;
++}();
++
++/// Equivalences already sourced in the project; unknown names stay unchanged.
++Iterable<String> productSearchAliasesFor(String name) =>
++    _productSearchNames[_nameIdentity(name)] ?? const <String>[];
++
++Iterable<String> _productSearchTerms({
++  required String name,
++  required String category,
++  required Iterable<String> additionalTerms,
++}) => [name, category, ...productSearchAliasesFor(name), ...additionalTerms];
++
+ String catalogSearchText({
+   required String name,
+   required String category,
+   Iterable<String> additionalTerms = const <String>[],
+-}) {
+-  final aliases = catalogSearchAliases[name] ?? const <String>[];
+-  return normalizeCatalogSearch(
+-    [name, category, ...aliases, ...additionalTerms].join(' '),
+-  );
+-}
++}) => _normalizeProductSearch(_productSearchTerms(
++  name: name, category: category, additionalTerms: additionalTerms,
++).join(' '));
+ 
+ bool catalogMatchesSearch({
+   required String name,
+@@ -233,7 +276,7 @@
+   required String query,
+   Iterable<String> additionalTerms = const <String>[],
+ }) {
+-  final normalizedQuery = normalizeCatalogSearch(query);
++  final normalizedQuery = _normalizeProductSearch(query);
+   if (normalizedQuery.isEmpty) return true;
+   final searchable = catalogSearchText(
+     name: name,
+@@ -242,8 +285,14 @@
+   );
+   if (searchable.contains(normalizedQuery)) return true;
+ 
+-  // Consente ricerche con ordine delle parole diverso, senza rendere fuzzy la
+-  // ricerca e senza introdurre falsi positivi su parole molto brevi.
++  // Preserve the approved word-order-independent search behavior.
+   final words = normalizedQuery.split(' ').where((word) => word.isNotEmpty);
+-  return words.every(searchable.contains);
++  if (words.every(searchable.contains)) return true;
++
++  // Ignore separator differences within one name/alias, without joining two
++  // unrelated aliases and creating a match across their boundary.
++  final compactQuery = normalizedQuery.replaceAll(' ', '');
++  return compactQuery.length >= 3 && _productSearchTerms(
++    name: name, category: category, additionalTerms: additionalTerms,
++  ).any((term) => _nameIdentity(term).contains(compactQuery));
+ }

@@ -1,0 +1,18 @@
+{
+  "source_project": "appgprj_6ad59e39d6dc8191a08a90fd9cf78efd",
+  "baseline_source_commit": "fd9ebcfd13d6282060ccd5c52317bb0312451c82",
+  "production_baseline": "0c62b3acb427baec6023e20a08577b8c8f7300de",
+  "patch_order": [
+    "header-source.patch",
+    "stock-actions-source.patch",
+    "stock-micro-source.patch",
+    "italian-search-source.patch"
+  ],
+  "flutter": "3.35.1",
+  "dart": "3.9.0",
+  "build_command": "CI=true flutter build web --release --no-pub --no-tree-shake-icons",
+  "baseline_rebuilt_sha256": "8f5a17d9a6acd12dc53ece1cf9c2704bca9d7249a2c060d650bba43b1deb0194",
+  "main_sha256": "7dbf9054ccbb64c12bf8fe641951afd87458648875d1f5ffd8f5c624207c8569",
+  "release": "italian-search-20261207-r16",
+  "functional_change": "Only flutter_app/lib/catalog_search.dart. Read-only search equivalences from existing official/local data; labels, storage, IDs and layouts unchanged."
+}

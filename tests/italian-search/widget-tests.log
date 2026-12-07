@@ -1,0 +1,5 @@
+00:00 +0: loading /workspace/scratch/ebdb9f1b13f6/dotapp-italian-search/flutter_app/test/italian_inventory_search_test.dart
+00:00 +0: /workspace/scratch/ebdb9f1b13f6/dotapp-italian-search/flutter_app/test/backup_compatibility_test.dart: backup logical values remain readable by every existing app decoder
+00:00 +1: /workspace/scratch/ebdb9f1b13f6/dotapp-italian-search/flutter_app/test/italian_inventory_search_test.dart: Italian and English queries find legacy English inventory names without writes
+00:04 +2: /workspace/scratch/ebdb9f1b13f6/dotapp-italian-search/flutter_app/test/italian_inventory_search_test.dart: All three screen search entrypoints use the same matcher
+00:04 +3: All tests passed!
