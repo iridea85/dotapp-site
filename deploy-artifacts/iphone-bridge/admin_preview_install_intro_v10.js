@@ -38,7 +38,9 @@
   }
 
   function showPanel() {
-    if (document.querySelector('#scorta-settings-panel')) return;
+    const existing = document.getElementById('scorta-settings-panel');
+    if (existing?.querySelector('.settings-dialog')) return;
+    if (existing) existing.remove();
     const shade = document.createElement('div');
     shade.id = 'scorta-settings-panel';
     shade.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#22152988;display:grid;place-items:center;padding:16px;font:16px system-ui,sans-serif';
@@ -97,7 +99,6 @@
         <p style="font-size:13px;line-height:1.6">I contenuti personali inseriti nel Ricettario sono creati e gestiti dall’utente.</p>
       </details>
       <p data-status role="status" style="font-size:14px;color:#60476b;min-height:20px"></p></section>`;
-    document.body.append(shade);
     const status = shade.querySelector('[data-status]');
     shade.querySelector('[data-backup]').onclick = () => window.dotappBackup?.open();
     shade.querySelector('[data-admin]').onclick = () => {
@@ -110,7 +111,33 @@
     };
     shade.querySelector('[data-messages]').onclick = () => { shade.remove(); window.scortaOpenMessages?.(); };
     shade.querySelector('[data-close]').onclick = () => shade.remove();
-    shade.addEventListener('click', event => { if (event.target === shade) shade.remove(); });
+    // Android may dispatch the click completing the opening Flutter tap after
+    // this DOM overlay has been mounted. Only a new press inside the overlay
+    // can activate it during the opening gesture. Keyboard/AT clicks retain
+    // their standard detail=0 activation; no global or coordinate interception.
+    const openedAt = performance.now();
+    let press = null;
+    shade.addEventListener('pointerdown', event => {
+      press = {target: event.target, id: event.pointerId};
+    }, true);
+    shade.addEventListener('pointercancel', event => {
+      if (press?.id === event.pointerId) press = null;
+    }, true);
+    shade.addEventListener('click', event => {
+      const isPointer = event.detail > 0 || ['touch','mouse','pen'].includes(event.pointerType);
+      if (isPointer && !press && performance.now() - openedAt < 800) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    shade.addEventListener('click', event => {
+      const startedOnBackdrop = press?.target === shade;
+      press = null;
+      if (event.target === shade && startedOnBackdrop) shade.remove();
+    });
+    shade.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); shade.remove(); }
+    });
     shade.querySelector('[data-report]').onsubmit = async event => {
       event.preventDefault();
       const form = event.currentTarget;
@@ -129,6 +156,7 @@
       } catch (error) { status.textContent = error.message || 'Invio non riuscito.'; }
       finally { button.disabled = false; }
     };
+    document.body.append(shade);
     // Optional decorations must never prevent opening or binding the settings actions.
     for (const [name, mount] of [
       ['migration', () => window.dotappMigration?.mountSettings(shade)],
