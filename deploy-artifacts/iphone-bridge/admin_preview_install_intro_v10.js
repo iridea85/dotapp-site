@@ -162,6 +162,7 @@
       ['migration', () => window.dotappMigration?.mountSettings(shade)],
       ['installation', () => window.dotappInstallationIntro?.mountSettings(shade)],
       ['updates', () => window.dotappUpdates?.mountSettings(shade)],
+      ['ai-connect', () => window.dotappAiConnect?.mountSettings(shade)],
       ['style', () => styleSettings(shade)],
     ]) {
       try { mount(); }

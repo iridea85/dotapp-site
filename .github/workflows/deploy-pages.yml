@@ -60,15 +60,14 @@ jobs:
               assert (root / name).stat().st_size > 0
           print('Approved root build verified: 37 files; manifest, worker and backup PASS')
           PY
-      - name: Publish immutable iPhone bridge candidate 66c6f462
+      - name: Publish exact approved AI Connect R19 build
         shell: bash
         run: |
           set -euo pipefail
           cp -R deploy-artifacts/iphone-bridge/. site/
-          cat deploy-artifacts/native-support-header/main.dart.js.gz.part-* > deploy-artifacts/native-support-header/main.dart.js.gz
-          sha256sum -c deploy-artifacts/native-support-header/main.dart.js.gz.sha256
-          gzip -dc deploy-artifacts/native-support-header/main.dart.js.gz > site/main_support_header_v4.dart.js
-          cp deploy-artifacts/native-support-header/flutter_bootstrap_support_header_v4.js site/
+          # R19 supplies both Flutter files in the exact checked overlay.
+          test -s site/main_support_header_v4.dart.js
+          test -s site/flutter_bootstrap_support_header_v4.js
           python3 - <<'PYTHON'
           from pathlib import Path
           import hashlib, json
@@ -77,7 +76,7 @@ jobs:
           actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in root.rglob('*') if p.is_file()}
           assert actual == expected, 'iPhone bridge candidate bytes differ'
-          print('Exact candidate 66c6f462 root bundle verified')
+          print('Exact approved AI Connect R19 root bundle verified')
           PYTHON
       - name: Sync external catalog overlay
         shell: bash

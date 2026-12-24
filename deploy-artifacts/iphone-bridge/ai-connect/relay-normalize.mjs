@@ -1,0 +1,1 @@
+export const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/doterra/g,' ').replace(/roll\s*[-–—]?\s*on/g,'rollon').replace(/[^a-z0-9+]+/g,' ').trim();
