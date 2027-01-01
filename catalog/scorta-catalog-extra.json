@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.11.01.shop.1",
-  "updatedAt": "2026-11-01",
-  "source": "Shop ufficiale doTERRA Italia e pagine ufficiali doTERRA di altri mercati",
+  "catalogVersion": "2027.01.01.candidate.1",
+  "updatedAt": "2027-01-01",
+  "source": "Shop ufficiale doTERRA Italia e pagine ufficiali doTERRA di altri mercati; verifiche aggiuntive: https://www.doterra.com/NZ/en_NZ/christmas ; https://media.doterra.com/us/en/pips/holiday-trio.pdf ; https://www.doterra.com/US/en/holiday-collection ; https://www.doterra.com/US/en/convention-products-2026 ; https://media.doterra.com/us/en/pips/immortelle-oil.pdf",
   "note": "Integrazioni al catalogo base: prodotti recenti, speciali, storici/internazionali, nuovi formati e alias italiani/inglesi verificati su fonti ufficiali doTERRA.",
   "products": [
     {
@@ -510,6 +510,116 @@
         "Gaultheria fragrantissima",
         "Gaulteria",
         "Olio essenziale Wintergreen"
+      ]
+    },
+    {
+      "name": "Holiday Love™",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Holiday Love",
+        "Amore delle feste",
+        "Holiday Love Holiday Blend"
+      ]
+    },
+    {
+      "name": "Holiday Joy™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Holiday Joy 5 ml",
+        "Gioia delle feste 5 ml"
+      ]
+    },
+    {
+      "name": "Holiday Peace™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Holiday Peace 5 ml",
+        "Pace delle feste 5 ml"
+      ]
+    },
+    {
+      "name": "dōTERRA Thinker™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Thinker 5 ml",
+        "Miscela Thinker 5 ml"
+      ]
+    },
+    {
+      "name": "dōTERRA Brave™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Brave 5 ml",
+        "Miscela Brave 5 ml"
+      ]
+    },
+    {
+      "name": "Tamer™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Tamer 5 ml",
+        "Miscela Tamer 5 ml"
+      ]
+    },
+    {
+      "name": "dōTERRA Stronger™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Stronger 5 ml",
+        "Miscela Stronger 5 ml"
+      ]
+    },
+    {
+      "name": "dōTERRA Rescuer™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Rescuer 5 ml",
+        "Miscela Rescuer 5 ml"
+      ]
+    },
+    {
+      "name": "Amazon Escape™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Amazon Escape 5 ml",
+        "Fuga amazzonica 5 ml"
+      ]
+    },
+    {
+      "name": "Coastal Escape™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Coastal Escape 5 ml",
+        "Miscela Coastal Escape 5 ml"
+      ]
+    },
+    {
+      "name": "Vineyard Escape™ 5 ml",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "5 ml",
+      "aliases": [
+        "Vineyard Escape 5 ml",
+        "Miscela Vineyard Escape 5 ml"
+      ]
+    },
+    {
+      "name": "Immortelle – formula 2026",
+      "category": "Miscele, Touch e formati speciali",
+      "unit": "10 ml",
+      "aliases": [
+        "Immortelle Anti-Aging Blend 2026",
+        "Immortelle nuova formula 2026",
+        "Immortelle IKISE 10 ml"
       ]
     }
   ]
